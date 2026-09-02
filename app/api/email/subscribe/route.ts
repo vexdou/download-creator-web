@@ -8,6 +8,7 @@ const SMTP_PORT = 465;
 const SMTP_USER = process.env.SPACEMAIL_USER || "costumer@vexdou.space";
 const SMTP_PASSWORD = process.env.SPACEMAIL_PASSWORD || "";
 const WEBSITE = "https://vexdou.space";
+const TELEGRAM = "https://t.me/Vexdou";
 
 function isValidEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -31,56 +32,209 @@ function buildHtmlEmail(recipient: string) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Welcome to Vexdou.space</title>
+<title>VEXDOU — Welcome</title>
 </head>
-<body style="margin:0;padding:0;background:#eef2f7;font-family:Arial,Helvetica,sans-serif;color:#172033;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:30px 10px;">
-<tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:650px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 15px 50px rgba(0,0,0,.10);">
-<tr><td align="center" style="padding:48px 25px;background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 55%,#7c3aed 100%);color:#fff;">
-<div style="width:75px;height:75px;line-height:75px;margin:auto;border-radius:22px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.20);font-size:35px;font-weight:900;">V</div>
-<div style="margin-top:20px;font-size:32px;font-weight:900;letter-spacing:-1px;">Vexdou</div>
-<div style="margin-top:9px;font-size:14px;opacity:.88;">Modern Digital Experience</div>
-</td></tr>
-<tr><td style="padding:40px 32px;">
-<div style="font-size:26px;font-weight:800;color:#111827;margin-bottom:16px;">Hello 👋</div>
-<div style="font-size:15px;line-height:1.8;color:#64748b;">
-Welcome to <strong style="color:#2563eb;">Vexdou.space</strong>.<br><br>
-We're happy to connect with you. Vexdou is a modern digital platform focused on technology, creative design, useful digital services, and creating a smooth experience for every visitor.
-</div>
-<div style="margin-top:32px;font-size:12px;font-weight:900;letter-spacing:1.5px;color:#2563eb;">ABOUT VEXDOU</div>
-<div style="margin-top:10px;font-size:15px;line-height:1.8;color:#64748b;">
-Vexdou is built around a simple vision: <strong style="color:#334155;">create modern digital experiences that are beautiful, fast, useful and easy to use.</strong><br><br>
-Our platform continues to grow with new ideas, features and digital experiences.
-</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:25px;">
-<tr><td style="padding:18px;background:#f8fafc;border:1px solid #edf1f5;border-radius:16px;"><div style="font-size:16px;font-weight:800;color:#172033;">✦ Modern Digital Experiences</div><div style="margin-top:7px;font-size:13px;line-height:1.6;color:#64748b;">Clean and modern experiences designed with simplicity and quality in mind.</div></td></tr>
-<tr><td style="height:10px;"></td></tr>
-<tr><td style="padding:18px;background:#f8fafc;border:1px solid #edf1f5;border-radius:16px;"><div style="font-size:16px;font-weight:800;color:#172033;">⚡ Fast & Responsive</div><div style="margin-top:7px;font-size:13px;line-height:1.6;color:#64748b;">Designed to provide a smooth experience across modern devices.</div></td></tr>
-<tr><td style="height:10px;"></td></tr>
-<tr><td style="padding:18px;background:#f8fafc;border:1px solid #edf1f5;border-radius:16px;"><div style="font-size:16px;font-weight:800;color:#172033;">🌐 Vexdou.space</div><div style="margin-top:7px;font-size:13px;line-height:1.6;color:#64748b;">Your destination for the growing Vexdou digital platform.</div></td></tr>
-<tr><td style="height:10px;"></td></tr>
-<tr><td style="padding:18px;background:#f8fafc;border:1px solid #edf1f5;border-radius:16px;"><div style="font-size:16px;font-weight:800;color:#172033;">🚀 Always Improving</div><div style="margin-top:7px;font-size:13px;line-height:1.6;color:#64748b;">Vexdou continues to evolve with new ideas, features and experiences.</div></td></tr>
+<body style="margin:0;padding:0;background:#08090c;font-family:Arial,Helvetica,sans-serif;color:#171717;">
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#08090c;">
+<tr>
+<td align="center" style="padding:28px 12px;">
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;background:#ffffff;border-radius:26px;overflow:hidden;">
+
+<!-- TOP BRAND -->
+<tr>
+<td style="padding:28px 32px;background:#ffffff;border-bottom:1px solid #eeeeee;">
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td>
+<div style="font-size:20px;font-weight:900;letter-spacing:2px;color:#111111;">VEXDOU</div>
+<div style="font-size:10px;letter-spacing:1.5px;color:#999999;margin-top:4px;">DIGITAL CREATOR</div>
+</td>
+<td align="right">
+<div style="font-size:11px;color:#888888;">vexdou.space</div>
+</td>
+</tr>
 </table>
-<div style="text-align:center;margin-top:34px;"><a href="${WEBSITE}" style="display:inline-block;padding:16px 30px;border-radius:13px;background:#2563eb;color:#fff;text-decoration:none;font-size:14px;font-weight:800;">Explore Vexdou.space →</a></div>
-<div style="margin-top:32px;padding:22px;border-radius:17px;background:#eff6ff;border:1px solid #dbeafe;">
-<div style="font-size:15px;font-weight:800;color:#1e3a8a;">A Personal Message From Vexdou</div>
-<div style="margin-top:9px;font-size:13px;line-height:1.8;color:#475569;">Thank you for connecting with Vexdou. Every part of Vexdou.space is being built with attention to quality, creativity and a better digital experience. We appreciate your interest in what we're building.</div>
+</td>
+</tr>
+
+<!-- HERO -->
+<tr>
+<td style="padding:48px 34px 42px;background:#111111;color:#ffffff;">
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td align="center">
+
+<div style="width:86px;height:86px;line-height:86px;margin:0 auto;border-radius:50%;background:#ffffff;color:#111111;font-size:34px;font-weight:900;letter-spacing:-2px;">VX</div>
+
+<div style="font-size:42px;line-height:1;font-weight:900;letter-spacing:-2px;margin-top:24px;">VEXDOU</div>
+
+<div style="font-size:14px;color:#a3a3a3;line-height:1.6;margin-top:12px;">Building ideas into digital experiences.</div>
+
+<div style="margin-top:25px;">
+<a href="${WEBSITE}" style="display:inline-block;background:#ffffff;color:#111111;text-decoration:none;padding:13px 22px;border-radius:10px;font-size:12px;font-weight:800;">VISIT WEBSITE →</a>
 </div>
-<div style="margin-top:28px;padding:20px;border-radius:16px;background:#f8fafc;">
-<div style="font-size:12px;font-weight:900;letter-spacing:1px;color:#64748b;margin-bottom:12px;">MESSAGE INFORMATION</div>
-<div style="font-size:13px;line-height:2;color:#475569;"><strong>Recipient:</strong> ${safeRecipient}<br><strong>Sender:</strong> costumer@vexdou.space<br><strong>Website:</strong> Vexdou.space</div>
+
+</td>
+</tr>
+</table>
+
+</td>
+</tr>
+
+<!-- GREETING -->
+<tr>
+<td style="padding:40px 34px 8px;">
+
+<div style="font-size:11px;font-weight:900;letter-spacing:2px;color:#999999;">WELCOME</div>
+
+<div style="font-size:29px;line-height:1.2;font-weight:800;letter-spacing:-.8px;color:#111111;margin-top:10px;">Hello 👋</div>
+
+<div style="font-size:15px;line-height:1.85;color:#666666;margin-top:15px;">
+Thank you for connecting with <strong style="color:#111111;">VEXDOU</strong>.
+This is a personal introduction to the person and projects behind <strong style="color:#111111;">vexdou.space</strong>.
 </div>
-</td></tr>
-<tr><td align="center" style="padding:32px 20px;background:#0f172a;color:#94a3b8;font-size:12px;line-height:1.8;">
-<div style="font-size:20px;font-weight:900;color:#fff;">Vexdou</div>
-<div>Vexdou.space</div>
-<div><a href="${WEBSITE}" style="color:#60a5fa;text-decoration:none;">${WEBSITE}</a></div>
-<div style="margin-top:15px;font-size:11px;color:#64748b;">© ${year} Vexdou. All rights reserved.</div>
-</td></tr>
+
+</td>
+</tr>
+
+<!-- ABOUT -->
+<tr>
+<td style="padding:28px 34px 10px;">
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f7f7f7;border-radius:18px;">
+<tr>
+<td style="padding:25px;">
+
+<div style="font-size:11px;font-weight:900;letter-spacing:1.8px;color:#999999;">ABOUT VEXDOU</div>
+
+<div style="font-size:21px;font-weight:800;color:#171717;margin-top:9px;">Technology. Creativity. Building.</div>
+
+<div style="font-size:13px;line-height:1.8;color:#666666;margin-top:10px;">
+VEXDOU is a technology-focused creator interested in web development, Telegram bots, automation, AI, APIs and modern digital products.
+</div>
+
+</td>
+</tr>
 </table>
-</td></tr>
+
+</td>
+</tr>
+
+<!-- PROJECTS -->
+<tr>
+<td style="padding:32px 34px 8px;">
+
+<div style="font-size:11px;font-weight:900;letter-spacing:2px;color:#999999;">WHAT I BUILD</div>
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;">
+
+<tr>
+<td width="50%" valign="top" style="padding:0 6px 10px 0;">
+<div style="border:1px solid #e9e9e9;border-radius:15px;padding:19px;min-height:108px;">
+<div style="font-size:21px;">🤖</div>
+<div style="font-size:15px;font-weight:800;margin-top:9px;color:#171717;">Telegram Bots</div>
+<div style="font-size:11px;line-height:1.6;color:#777777;margin-top:5px;">Automation and useful Telegram tools.</div>
+</div>
+</td>
+<td width="50%" valign="top" style="padding:0 0 10px 6px;">
+<div style="border:1px solid #e9e9e9;border-radius:15px;padding:19px;min-height:108px;">
+<div style="font-size:21px;">🌐</div>
+<div style="font-size:15px;font-weight:800;margin-top:9px;color:#171717;">Web Projects</div>
+<div style="font-size:11px;line-height:1.6;color:#777777;margin-top:5px;">Modern websites and digital platforms.</div>
+</div>
+</td>
+</tr>
+
+<tr>
+<td width="50%" valign="top" style="padding:0 6px 0 0;">
+<div style="border:1px solid #e9e9e9;border-radius:15px;padding:19px;min-height:108px;">
+<div style="font-size:21px;">⚡</div>
+<div style="font-size:15px;font-weight:800;margin-top:9px;color:#171717;">Automation</div>
+<div style="font-size:11px;line-height:1.6;color:#777777;margin-top:5px;">Making repetitive digital tasks simpler.</div>
+</div>
+</td>
+<td width="50%" valign="top" style="padding:0 0 0 6px;">
+<div style="border:1px solid #e9e9e9;border-radius:15px;padding:19px;min-height:108px;">
+<div style="font-size:21px;">✦</div>
+<div style="font-size:15px;font-weight:800;margin-top:9px;color:#171717;">AI & APIs</div>
+<div style="font-size:11px;line-height:1.6;color:#777777;margin-top:5px;">Exploring new technology and smarter tools.</div>
+</div>
+</td>
+</tr>
+
 </table>
+</td>
+</tr>
+
+<!-- VISION -->
+<tr>
+<td style="padding:34px 34px 10px;">
+
+<div style="border-left:3px solid #111111;padding:4px 0 4px 20px;">
+<div style="font-size:24px;line-height:1.4;font-weight:800;letter-spacing:-.5px;color:#171717;">“Turn an idea into something real.”</div>
+<div style="font-size:11px;color:#999999;margin-top:9px;letter-spacing:1px;">THE VEXDOU VISION</div>
+</div>
+
+</td>
+</tr>
+
+<!-- CTA -->
+<tr>
+<td style="padding:38px 34px;">
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#111111;border-radius:19px;">
+<tr>
+<td align="center" style="padding:31px 20px;">
+
+<div style="font-size:21px;font-weight:800;color:#ffffff;">Explore VEXDOU</div>
+<div style="font-size:12px;color:#999999;margin-top:8px;">Projects, ideas and digital experiences.</div>
+
+<div style="margin-top:20px;">
+<a href="${WEBSITE}" style="display:inline-block;background:#ffffff;color:#111111;text-decoration:none;padding:13px 23px;border-radius:10px;font-size:12px;font-weight:800;">vexdou.space</a>
+</div>
+
+</td>
+</tr>
+</table>
+
+</td>
+</tr>
+
+<!-- SOCIAL -->
+<tr>
+<td align="center" style="padding:0 30px 38px;">
+
+<div style="font-size:10px;font-weight:900;letter-spacing:2px;color:#aaaaaa;">CONNECT</div>
+
+<div style="margin-top:13px;">
+<a href="${WEBSITE}" style="font-size:12px;font-weight:700;color:#171717;text-decoration:none;">Website</a>
+<span style="color:#cccccc;padding:0 12px;">•</span>
+<a href="${TELEGRAM}" style="font-size:12px;font-weight:700;color:#171717;text-decoration:none;">Telegram</a>
+</div>
+
+</td>
+</tr>
+
+<!-- FOOTER -->
+<tr>
+<td align="center" style="padding:27px 20px;background:#f7f7f7;border-top:1px solid #eeeeee;">
+
+<div style="font-size:14px;font-weight:900;letter-spacing:2px;color:#171717;">VEXDOU</div>
+<div style="font-size:10px;color:#999999;margin-top:6px;">vexdou.space</div>
+<div style="font-size:10px;color:#b0b0b0;margin-top:13px;">Sent to ${safeRecipient}</div>
+<div style="font-size:10px;color:#b0b0b0;margin-top:5px;">© ${year} VEXDOU. All rights reserved.</div>
+
+</td>
+</tr>
+
+</table>
+</td>
+</tr>
+</table>
+
 </body>
 </html>`;
 }
@@ -118,11 +272,11 @@ export async function POST(request: Request) {
     });
 
     await transporter.sendMail({
-      from: `Vexdou <${SMTP_USER}>`,
+      from: `VEXDOU <${SMTP_USER}>`,
       to: email,
       replyTo: SMTP_USER,
-      subject: "Welcome to Vexdou.space ✦ Your Digital Experience Starts Here",
-      text: `Hello,\n\nWelcome to Vexdou.space.\n\nVexdou is a modern digital platform focused on technology, creative design, useful digital services and smooth digital experiences.\n\nVisit: ${WEBSITE}\n\nThank you for connecting with Vexdou.\n\nVexdou\nVexdou.space`,
+      subject: "Welcome to VEXDOU ✦ Digital Creator",
+      text: `Hello,\n\nThank you for connecting with VEXDOU.\n\nVEXDOU is a technology-focused creator interested in web development, Telegram bots, automation, AI, APIs and modern digital products.\n\nVisit: ${WEBSITE}\nTelegram: ${TELEGRAM}\n\n© ${year} VEXDOU.`,
       html: buildHtmlEmail(email),
     });
 

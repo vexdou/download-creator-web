@@ -3,10 +3,10 @@ import "./globals.css";
 import "./email-styles.css";
 
 export const metadata: Metadata = {
-  title: "VEXDOU — Digital World",
+  title: "Vexdou — Founder of Tavort Company",
   description:
-    "Welcome to VEXDOU. Discover projects, social platforms, media and updates.",
-  keywords: ["VEXDOU", "creator", "developer", "projects", "social", "technology"],
+    "The personal portfolio of Vexdou, founder of Tavort Company. Explore DL-Tavort, QuickDL, Numelixa and digital projects.",
+  keywords: ["Vexdou", "Tavort Company", "DL-Tavort", "QuickDL", "Numelixa", "developer", "digital products"],
   authors: [{ name: "VEXDOU" }],
 };
 

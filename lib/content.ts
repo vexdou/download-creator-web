@@ -12,7 +12,7 @@ export const defaultContent: SiteContent = {
   profile: { name: "Vexdou", description: "Building ideas into reality.", photo: "/profile.jpg", photos: ["/profile1.jpg", "/profile2.jpg"] },
   about: "Welcome to my personal digital space.",
   media: { backgroundVideo: "/background.mp4", music: "/music.mp3" },
-  socials: { tiktok: "https://www.tiktok.com/@Vexdou", instagram: "https://www.instagram.com/Vexdou/", whatsapp: "https://wa.me/14504066880", telegram: "https://t.me/Vexdou", x: "https://x.com/vexdou" },
+  socials: { tiktok: "https://www.tiktok.com/@Vexdou", instagram: "https://www.instagram.com/Vexdou/", whatsapp: "https://wa.me/14504066880", telegram: "https://t.me/Vexdou", x: "https://x.com/vexdou", youtube: "https://www.youtube.com/@vexdou" },
   notifications: { title: "", message: "", enabled: false }, customTexts: []
 };
 

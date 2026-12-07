@@ -9,7 +9,7 @@ const defaults: Settings = {
   profile: { name: "Vexdou", description: "Building ideas into reality.", photo: "/profile.jpg", photos: ["/profile1.jpg", "/profile2.jpg"] },
   about: "Welcome to my personal digital space.",
   media: { backgroundVideo: "/background.mp4", music: "/music.mp3" },
-  socials: { tiktok: "https://www.tiktok.com/@Vexdou", instagram: "https://www.instagram.com/Vexdou/", whatsapp: "https://wa.me/14504066880", telegram: "https://t.me/Vexdou" },
+  socials: { tiktok: "https://www.tiktok.com/@Vexdou", instagram: "https://www.instagram.com/Vexdou/", whatsapp: "https://wa.me/14504066880", telegram: "https://t.me/Vexdou", youtube: "https://www.youtube.com/@vexdou" },
   notifications: { enabled: false }, customTexts: []
 };
 
@@ -18,8 +18,9 @@ const platformIcon = (name: string) => ({
   Instagram: <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth="1.8" d="M7 2.8h10A4.2 4.2 0 0 1 21.2 7v10a4.2 4.2 0 0 1-4.2 4.2H7A4.2 4.2 0 0 1 2.8 17V7A4.2 4.2 0 0 1 7 2.8Z"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="17.5" cy="6.6" r="1" fill="currentColor"/></svg>,
   TikTok: <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.6 3c.35 2.4 1.7 3.8 4.1 4.05v3.2c-1.48-.04-2.84-.4-4.08-1.14v6.1c0 4.08-2.72 6.62-6.3 6.62-3.5 0-5.92-2.48-5.92-5.72 0-3.5 2.76-6.02 6.16-6.02.34 0 .68.03 1.02.08v3.25a4.8 4.8 0 0 0-1-.12c-1.5 0-2.86 1.04-2.86 2.75 0 1.56 1.1 2.7 2.62 2.7 1.72 0 2.99-1.16 2.99-3.53V3h3.27Z"/></svg>,
   WhatsApp: <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5a9.45 9.45 0 0 0-8.06 14.4L2.5 21.5l4.72-1.4A9.5 9.5 0 1 0 12 2.5Zm0 16.8a7.3 7.3 0 0 1-3.72-1.02l-.27-.16-2.8.83.84-2.73-.18-.28A7.3 7.3 0 1 1 12 19.3Zm4.02-5.46c-.22-.11-1.3-.64-1.5-.71-.2-.07-.35-.11-.5.11-.15.22-.57.71-.7.85-.13.15-.26.17-.48.06-1.3-.65-2.16-1.16-3.02-2.62-.23-.4.23-.37.66-1.24.07-.15.04-.27-.02-.38-.06-.11-.5-1.2-.68-1.64-.18-.43-.36-.37-.5-.38h-.43c-.15 0-.39.06-.6.28-.2.22-.78.76-.78 1.86s.8 2.16.91 2.31c.11.15 1.57 2.4 3.8 3.36 1.41.61 1.96.66 2.66.56.43-.06 1.3-.53 1.49-1.04.18-.51.18-.94.13-1.03-.06-.1-.2-.15-.42-.26Z"/></svg>,
-  X: <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.42L5.56 22H2.43l7.25-8.29L1.8 2h6.4l4.43 6.76L18.9 2Zm-1.1 18h1.73L7.27 3.88H5.42L17.8 20Z"/></svg>
-}[name as "Telegram" | "Instagram" | "TikTok" | "WhatsApp" | "X"]);
+  X: <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.42L5.56 22H2.43l7.25-8.29L1.8 2h6.4l4.43 6.76L18.9 2Zm-1.1 18h1.73L7.27 3.88H5.42L17.8 20Z"/></svg>,
+  YouTube: <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.56 12 3.56 12 3.56s-7.55 0-9.4.52A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.85.52 9.4.52 9.4.52s7.55 0 9.4-.52a3 3 0 0 0 2.1-2.12A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.55 15.6V8.4L15.8 12l-6.25 3.6Z"/></svg>
+}[name as "Telegram" | "Instagram" | "TikTok" | "WhatsApp" | "X" | "YouTube"]);
 
 export default function HomePage() {
   const [settings, setSettings] = useState<Settings>(defaults);
@@ -80,8 +81,8 @@ export default function HomePage() {
   };
 
   const profile = settings.profile, media = settings.media, socials = settings.socials || {}, notification = settings.notifications || {};
-  const platforms = [["TikTok", socials.tiktok], ["Instagram", socials.instagram], ["Telegram", socials.telegram], ["WhatsApp", socials.whatsapp], ["X", socials.x || "https://x.com/vexdou"]].filter(([, url]) => Boolean(url));
-  const extraSocials = [["YouTube", socials.youtube], ["GitHub", socials.github]].filter(([, url]) => Boolean(url));
+  const platforms = [["TikTok", socials.tiktok], ["Instagram", socials.instagram], ["Telegram", socials.telegram], ["WhatsApp", socials.whatsapp], ["X", socials.x || "https://x.com/vexdou"], ["YouTube", socials.youtube || "https://www.youtube.com/@vexdou"]].filter(([, url]) => Boolean(url));
+  const extraSocials = [["GitHub", socials.github]].filter(([, url]) => Boolean(url));
 
   return <main className="site">
     <audio ref={audioRef} src={musicUrl} autoPlay loop preload="auto" onPlay={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)} onError={() => setMusicPlaying(false)} aria-label="Background music" />

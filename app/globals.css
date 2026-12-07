@@ -28,3 +28,40 @@
 .tavort-credit small{margin-top:5px;color:rgba(255,255,255,.45);font-size:9px}
 @media(max-width:760px){.project-grid{grid-template-columns:1fr}.project-tile{min-height:0}.project-tile p{min-height:0}.project-tile>a,.project-credit{margin-top:14px}}
 @media(prefers-reduced-motion:reduce){.loader-brand,.profile-ring,.arrow,.hero-content{animation:none!important;transition:none!important}}
+
+
+/* Vexdou / Tavort visual refinement — blue, cyan and deep-space palette */
+:root{color-scheme:dark;scroll-padding-top:110px}
+.background-overlay{background:radial-gradient(ellipse at 50% 32%,rgba(0,115,255,.22),transparent 42%),radial-gradient(ellipse at 12% 72%,rgba(0,215,255,.10),transparent 38%),linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.34) 54%,rgba(0,0,0,.82))}
+.logo span,.section-label,.eyebrow{color:#55cfff}
+.connect{background:linear-gradient(120deg,rgba(0,119,255,.28),rgba(0,210,255,.12));border-color:rgba(60,190,255,.48);box-shadow:0 0 30px rgba(0,150,255,.16)}
+.profile-glow{background:radial-gradient(circle,rgba(0,164,255,.34),transparent 66%)}
+.profile-ring{background:conic-gradient(from 0deg,#00d5ff,#1267ff,#e8faff,#00a8ff,#00d5ff)}
+.eyebrow{color:#75d8ff}
+.eyebrow:before,.eyebrow:after{background:linear-gradient(90deg,transparent,#39c7ff)}
+.eyebrow:after{background:linear-gradient(90deg,#39c7ff,transparent)}
+.hero h1{background:linear-gradient(100deg,#fff 12%,#dff7ff 48%,#55caff 76%,#176bff 100%);-webkit-background-clip:text;background-clip:text}
+.hero h1 span{background:linear-gradient(90deg,#45d5ff,#2675ff);-webkit-background-clip:text;background-clip:text}
+.btn-primary{background:linear-gradient(105deg,#075de9,#00aeea);box-shadow:0 12px 35px rgba(0,125,255,.28)}
+.btn:hover{box-shadow:0 15px 40px rgba(0,95,200,.24)}
+.social:hover{border-color:rgba(48,195,255,.75);box-shadow:0 10px 30px rgba(0,155,255,.25)}
+.social[aria-label="YouTube"]{color:#ff626b}
+.social[aria-label="YouTube"]:hover{border-color:rgba(255,90,100,.8);box-shadow:0 10px 30px rgba(255,55,75,.2)}
+.card{border-color:rgba(120,205,255,.16);background:linear-gradient(135deg,rgba(18,87,145,.16),rgba(255,255,255,.028))}
+.notification{border-color:rgba(0,174,255,.34);background:rgba(0,130,220,.10)}
+.profile-card img{border-color:rgba(45,190,255,.75);box-shadow:0 0 25px rgba(0,145,255,.22)}
+.project-tile:hover{border-color:rgba(45,195,255,.58);background:linear-gradient(145deg,rgba(0,130,255,.17),rgba(255,255,255,.035))}
+.project-mark{background:linear-gradient(135deg,#075de9,#00bde8);box-shadow:0 10px 28px rgba(0,125,255,.25)}
+.project-type,.project-tile>a,.project-credit{color:#72d8ff}
+.tavort-symbol{border-color:rgba(80,200,255,.45);color:#70d9ff;background:rgba(0,145,255,.12)}
+.loader{background:radial-gradient(ellipse at center,rgba(0,65,120,.42),#03060d 68%)}
+.tavort-emblem{border-color:rgba(80,205,255,.72);background:linear-gradient(145deg,rgba(0,130,255,.25),rgba(255,255,255,.04));box-shadow:0 0 55px rgba(0,145,255,.28),inset 0 1px rgba(255,255,255,.2)}
+.tavort-emblem span{color:#7be1ff;text-shadow:0 0 24px rgba(0,185,255,.8)}
+.loader-brand>strong{background:linear-gradient(90deg,#fff,#76dfff);-webkit-background-clip:text;background-clip:text}
+.loader-line{background:linear-gradient(90deg,transparent,#31caff,transparent)}
+@keyframes tavortReveal{0%{opacity:0;transform:translateY(18px) scale(.92);filter:blur(8px)}55%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.email-orbit{color:#75dfff}
+.email-input-wrap button{background:linear-gradient(105deg,#075de9,#00aeea)}
+.contact-buttons .btn-primary{background:linear-gradient(105deg,#075de9,#00aeea)}
+.customer-support a{color:#65d5ff}
+@media(max-width:700px){.nav-links{background:rgba(3,12,24,.94);border-color:rgba(100,200,255,.16)}.hero h1{letter-spacing:-3.5px}.socials{gap:10px}.social{width:43px;height:43px}}
